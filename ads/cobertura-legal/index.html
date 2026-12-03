@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>The Wayland Club · Tramitá tu REPROCANN y movete dentro de la ley</title>
+<meta name="description" content="Viajá, moveté, plantá y consumí con la cobertura legal de tu REPROCANN, acompañado por nuestro equipo médico.">
+<meta property="og:title" content="The Wayland Club · Tramitá tu REPROCANN y movete dentro de la ley">
+<meta property="og:description" content="Viajá, moveté, plantá y consumí con la cobertura legal de tu REPROCANN, acompañado por nuestro equipo médico.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://thewaylandclub.com.ar/assets/about-photo.jpg">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1102576356159118');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1102576356159118&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Arapey:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap');
+
+/* transición fluida entre la página principal y el catálogo (fundido suave) */
+@view-transition{ navigation:auto; }
+::view-transition-old(root){ animation:vtOut 0.2s ease-in both; }
+::view-transition-new(root){ animation:vtIn 0.32s ease-out both; }
+@keyframes vtOut{ to{ opacity:0; } }
+@keyframes vtIn{ from{ opacity:0; } }
+@media (prefers-reduced-motion:reduce){ ::view-transition-old(root), ::view-transition-new(root){ animation:none; } }
+
+:root{
+  /* Official brand palette: black/white base, teal as the structural/trust
+     accent, magenta reserved for action moments, olive+mustard as small
+     textural highlights tying back to the plant without the cliché
+     "cannabis green". See PRODUCT.md for the critique behind this hierarchy. */
+  --color-bg: #000000;
+  --color-surface: #0d1518;
+  --color-surface-2: #131f23;
+  --color-accent: #155574;        /* teal — structural/trust */
+  --color-accent-strong: #eb269f; /* magenta — action/CTA, used sparingly */
+  --color-accent-soft: #bbb54e;   /* mustard — small texture */
+  --color-accent-deep: #404416;   /* olive — deep texture/tint */
+  --color-text: #ffffff;
+  --color-text-muted: #9aa8a6;
+  --color-border: #1c2a2e;
+
+  --font-display: 'Montserrat', sans-serif;
+  --font-serif: 'Arapey', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --fs-hero: clamp(3rem, 7.5vw, 6.4rem);
+  --fs-display: clamp(2rem, 4vw, 3.5rem);
+  --fs-h2: clamp(1.6rem, 3vw, 2.4rem);
+  --fs-body: 1rem;
+  --fs-small: 0.85rem;
+  --fs-mono: 0.8rem;
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+}
+
+/* Light sections: page moves from a dark hero into airy white/off-white
+   sections. Redefining the same tokens keeps every component (cards, chips,
+   headings) automatically adapting without a second set of classes. */
+.light-section{
+  --color-bg: #ffffff;
+  --color-surface: #f2f5f5;
+  --color-surface-2: #ffffff;
+  --color-text: #0d0d0d;
+  --color-text-muted: #55605f;
+  --color-border: #e1e6e6;
+  background:var(--color-bg);
+  color:var(--color-text);
+}
+.light-section .btn-primary{ color:#ffffff; }
+
+
+
+/* ---------- secciones en negro con marcos de vidrio oscuro ----------
+   Las secciones que tenían fondo blanco/gris pasan a negro; las tarjetas son vidrio esmerilado oscuro. */
+.light-section{
+  --color-bg: #000000;
+  --color-surface: rgba(255,255,255,0.05);
+  --color-surface-2: rgba(255,255,255,0.06);
+  --color-text: #ffffff;
+  --color-text-muted: #a9b8b6;
+  --color-border: rgba(255,255,255,0.13);
+  --color-accent: #56bfe3;
+  --glass-bg: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.035));
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 24px 50px -22px rgba(0,0,0,0.9);
+  background:#000000;
+  color:#ffffff;
+}
+.light-section.about, .light-section.benefits, .light-section.process, .light-section.backing, .light-section.catalog-teaser{ background:#000000; }
+.light-section.reprocann{ background:#020605; }
+.light-section.reprocann{ position:relative; isolation:isolate; overflow:hidden; }
+.light-section.reprocann::before{
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url('/assets/reprocann-textura.webp') center / cover no-repeat;
+  transform:scale(1.4);   /* más zoom: sin márgenes, lo que sobra sale cortado */
+  opacity:0.5;            /* textura; la transparencia de la imagen cae sobre negro */
+}
+.light-section.reprocann .reprocann-card,
+.light-section.reprocann .reprocann-visual{ box-shadow:var(--glass-shadow), 0 34px 60px -22px rgba(13,40,48,0.55); }
+.light-section .step-card,
+.light-section .benefit-card,
+.light-section .reprocann-card,
+.light-section .reprocann-visual,
+.light-section .backing-card,
+.light-section .chip{
+  background:var(--glass-bg);
+  border:1px solid var(--color-border);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);
+  backdrop-filter:blur(16px) saturate(1.5);
+}
+.light-section .reprocann-card{ border-left:3px solid var(--color-accent); }
+.light-section .benefit-card:hover,
+.light-section .step-card:hover{ box-shadow:var(--glass-shadow), 0 0 0 1px rgba(86,191,227,0.35); }
+.light-section .reprocann-visual img, .light-section .about-visual img, .light-section .backing-card img{ border-radius:12px; }
+/* sellos: el marco toma exactamente el color de fondo de los JPG (#f7f7f6) para que no se note el borde de la imagen */
+.light-section .backing-card{ background:#f7f7f6; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 0 0 1px rgba(255,255,255,0.12), 0 18px 36px -20px rgba(0,0,0,0.9); }
+.light-section .backing-card img{ border-radius:0; }
+/* "Por qué…" y "El proceso": tarjetas claras (blanco/gris) sobre fondo oscuro para que no sea negro sobre negro */
+.light-section.benefits{ background:#05090b; }
+.light-section.process{ background:#05090b; }
+.light-section.about{ background:#05090b; }
+.light-section .benefit-card, .light-section .step-card{
+  background:linear-gradient(145deg, rgba(255,255,255,0.95), rgba(231,237,238,0.9));
+  border:1px solid rgba(255,255,255,0.7);
+  box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  color:#0d0d0d;
+}
+.light-section .benefit-card:hover, .light-section .step-card:hover{ border-color:#56bfe3; box-shadow:inset 0 1px 0 #ffffff, 0 26px 50px -24px rgba(0,0,0,0.85), 0 0 0 1px rgba(86,191,227,0.55); }
+.light-section .benefit-card h3{ color:#0d0d0d; }
+.light-section .step-card h3{ color:var(--color-accent-strong); }
+.light-section .benefit-card p, .light-section .step-card p{ color:#55605f; }
+.light-section .benefit-icon{ background:#ffffff; border:1px solid rgba(13,40,48,0.14); color:#155574; box-shadow:none; }
+/* transición suave entre el inicio y "Un club, no una tienda": la luz del fondo no se corta */
+.hero::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:30%; z-index:1; pointer-events:none; background:linear-gradient(transparent, rgba(5,9,11,0.7) 55%, #05090b); }
+.hero-buds{ -webkit-mask-image:linear-gradient(#000 80%, transparent 100%); mask-image:linear-gradient(#000 80%, transparent 100%); }
+/* menos aire entre "marco legal" y el catálogo */
+.light-section.backing{ padding-bottom:3rem; }
+/* la sección ocupa la pantalla completa y centra la tarjeta: al ir a "Catálogo" desde el menú no se ve nada de arriba ni de abajo */
+.light-section.catalog-teaser{ padding-top:calc(64px + 1rem); padding-bottom:1rem; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; box-sizing:border-box; }
+.light-section.catalog-teaser > .container{ width:100%; }
+
+
+/* burbujitas flotando en las secciones negras (las mismas del hero) */
+.bubbles-host{ position:relative; isolation:isolate; }
+.bubbles-host > .container{ position:relative; z-index:1; }
+.bubbles-canvas{ position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background:var(--color-bg);
+  color:var(--color-text);
+  font-family:var(--font-body);
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+img{ max-width:100%; display:block; }
+svg{ display:block; }
+
+a{ color:inherit; text-decoration:none; }
+
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 clamp(1.25rem, 4vw, 3rem);
+}
+
+section{ position:relative; }
+
+/* ---------- scroll progress bar ---------- */
+#scroll-progress{
+  position:fixed;
+  top:0; left:0;
+  height:2px;
+  width:0%;
+  background:var(--color-accent-strong);
+  z-index:1000;
+  transition:width 0.1s linear;
+}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1);
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+/* staggered children: grids animate in as a cascade, not all at once */
+.benefits-grid .reveal:nth-child(1){ transition-delay:0s; }
+.benefits-grid .reveal:nth-child(2){ transition-delay:0.08s; }
+.benefits-grid .reveal:nth-child(3){ transition-delay:0.16s; }
+.benefits-grid .reveal:nth-child(4){ transition-delay:0.24s; }
+.backing-track .reveal:nth-child(1){ transition-delay:0s; }
+.backing-track .reveal:nth-child(2){ transition-delay:0.08s; }
+.backing-track .reveal:nth-child(3){ transition-delay:0.16s; }
+.backing-track .reveal:nth-child(4){ transition-delay:0.24s; }
+
+/* ---------- icon buttons ---------- */
+.icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--color-surface-2);
+  border:1px solid var(--color-border);
+  color:var(--color-text);
+  transition:transform 0.35s cubic-bezier(.34,1.56,.64,1), background 0.3s ease, border-color 0.3s ease;
+  flex-shrink:0;
+}
+.icon-btn svg{ width:17px; height:17px; }
+.icon-btn:hover{
+  background:var(--color-accent);
+  border-color:var(--color-accent);
+  color:var(--color-bg);
+  transform:scale(1.1) rotate(-8deg);
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:900;
+  padding:1.1rem 0;
+  transition:padding 0.4s ease;
+}
+.nav.scrolled{ padding:0.7rem 0; }
+.nav .container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:0.65rem;
+  flex-shrink:0;
+}
+.nav-logo img{
+  height:40px;
+  width:auto;
+  transition:height 0.4s ease;
+  display:block;
+}
+.nav.scrolled .nav-logo img{ height:34px; }
+.nav-logo-word{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.15rem;
+  letter-spacing:-0.01em;
+  color:var(--color-text);
+  white-space:nowrap;
+}
+.nav-logo-word span{ color:var(--color-accent-strong); }
+
+.nav-pill{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:0.25rem;
+  background:rgba(13,21,24,0.75);
+  border:1px solid var(--color-border);
+  backdrop-filter:blur(14px);
+  border-radius:var(--radius-pill);
+  padding:0.35rem;
+}
+.nav-pill-indicator{
+  position:absolute;
+  top:0.35rem;
+  left:0;
+  height:calc(100% - 0.7rem);
+  border-radius:var(--radius-pill);
+  background:#ffffff;
+  z-index:2;
+  pointer-events:none;
+  opacity:0;
+  /* Self-syncing contrast: the pill sits ABOVE the (always-white) link text
+     and inverts whatever it overlaps. Wherever the pill covers a word, that
+     word reads dark; nowhere else does — true every single frame, so a
+     spring-eased slide can never outrun a class toggle and leave text
+     invisible mid-flight (see the old .on-indicator approach this replaced). */
+  mix-blend-mode:difference;
+}
+.nav-pill a{
+  position:relative;
+  z-index:1;
+  font-size:var(--fs-small);
+  color:#ffffff;
+  opacity:0.6;
+  padding:0.55rem 1.1rem;
+  border-radius:var(--radius-pill);
+  transition:opacity 0.3s ease;
+  white-space:nowrap;
+}
+.nav-pill a:hover,
+.nav-pill a.active{ opacity:1; }
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+  flex-shrink:0;
+}
+.nav-cta{
+  display:inline-block;
+  padding:0.65rem 1.4rem;
+  background:var(--color-accent-strong);
+  color:#ffffff;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:0.85rem;
+  border-radius:var(--radius-pill);
+  transition:transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s ease;
+}
+.nav-cta:hover{ transform:scale(1.05) translateY(-2px); box-shadow:0 10px 24px -8px rgba(235,38,159,0.5); }
+
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:var(--color-surface-2);
+  border:1px solid var(--color-border);
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  padding:0;
+  z-index:950;
+  flex-shrink:0;
+}
+.nav-toggle span{
+  width:18px;
+  height:1.5px;
+  background:var(--color-text);
+  transition:transform 0.3s ease, opacity 0.3s ease;
+}
+.nav-toggle.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2){ opacity:0; }
+.nav-toggle.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu{
+  position:fixed;
+  inset:0;
+  background:var(--color-surface);
+  z-index:890;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1.75rem;
+  transform:translateY(-100%);
+  transition:transform 0.5s cubic-bezier(.65,0,.35,1);
+}
+.mobile-menu.open{ transform:translateY(0); }
+.mobile-menu a{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.7rem;
+  color:var(--color-text);
+}
+.mobile-menu .mobile-social{
+  display:flex;
+  gap:0.75rem;
+  margin-top:0.5rem;
+}
+.mobile-menu .nav-cta{ margin-top:0.75rem; }
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:flex-end;
+  position:relative;
+  padding:9rem 0 6.5rem;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    
+    
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(5,10,12,0.9), transparent 70%);
+  z-index:0;
+}
+#particles{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+}
+.hero-buds{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }   /* sin z-index propio: los cogollos .b5/.b6 pasan por ARRIBA del texto */
+.hero-bud-wrap{ z-index:1; }
+.hero-bud-wrap{ position:absolute; pointer-events:auto; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+  transform:translate3d(var(--ix, 0px), var(--iy, 0px), 0) rotate(var(--ir, 0deg)); will-change:transform; -webkit-tap-highlight-color:transparent; }
+.hero-bud-wrap.grabbing{ cursor:grabbing; }
+.hero-bud-wrap.grabbing .hero-bud{ filter:none; }
+/* el texto no bloquea los cogollos; solo los enlaces y botones reciben toques */
+.hero-content{ pointer-events:none; }
+.hero-content a, .hero-content button{ pointer-events:auto; }
+.hero-bud{
+  position:static; width:100%; height:auto; display:block; pointer-events:none; will-change:transform;
+  filter:none;
+}
+
+/* computadora: texto centrado y cogollos flotando por detrás y por los costados; dos pasan por arriba de algunas palabras */
+@media (min-width:1025px){
+  .hero{ align-items:center; }
+  .hero-content{ text-align:center; }
+  .hero h1{ max-width:20ch; margin-left:auto; margin-right:auto; }
+  .hero-sub{ max-width:540px; margin-left:auto; margin-right:auto; }
+  .hero .hero-bottom{ justify-content:center; }
+  .hero .hero-cta-group{ justify-content:center; }
+  /* 3 cogollos de distinto tamaño, bien repartidos: grande arriba a la izquierda, mediano a la derecha, chico abajo */
+  .b1{ width:clamp(170px, 17vw, 290px); left:5%;  top:13%; --r0:-14deg; }
+  .b2{ width:clamp(125px, 12vw, 210px); right:6%; top:30%; --r0:16deg; }
+  .b3{ width:clamp(90px, 8vw, 145px);   left:24%; bottom:7%; --r0:24deg; }
+}
+/* celular: 3 cogollos sólidos de fondo, circulan por detrás del texto */
+@media (max-width:1024px){
+  .hero-bud{ filter:none; }
+  .b1{ width:40vw; max-width:210px; right:-4vw; top:6%; }
+  .b2{ width:32vw; max-width:170px; left:-5vw; top:44%; }
+  .b3{ width:27vw; max-width:145px; right:6vw; top:68%; }
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:var(--fs-mono);
+  color:var(--color-accent-strong);
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+  padding:0.5rem 1rem;
+  background:#ffffff;
+  border:1px solid var(--color-accent-strong);
+  border-radius:var(--radius-pill);
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:var(--fs-hero);
+  line-height:1.0;
+  letter-spacing:-0.02em;
+  margin-bottom:1.75rem;
+  max-width:14ch;
+}
+.hero h1 .word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(28px);
+  animation:wordIn 0.85s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes wordIn{
+  to{ opacity:1; transform:translateY(0); }
+}
+.hero h1 .accent-word{ color:var(--color-accent-strong); }
+.hero-sub{
+  font-size:1.05rem;
+  font-weight:300;
+  color:var(--color-text-muted);
+  max-width:460px;
+  margin-bottom:2.5rem;
+}
+.hero-bottom{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1.5rem;
+  flex-wrap:wrap;
+}
+.hero-card{
+  background:rgba(13,21,24,0.65);
+  border:1px solid var(--color-border);
+  backdrop-filter:blur(14px);
+  border-radius:var(--radius-md);
+  padding:1.1rem 1.3rem;
+  display:flex;
+  align-items:center;
+  gap:0.9rem;
+  max-width:340px;
+}
+.hero-card .hero-card-icon{
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--color-accent);
+  color:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-mono);
+  font-size:0.75rem;
+  font-weight:500;
+  flex-shrink:0;
+  text-align:center;
+  line-height:1.1;
+}
+.hero-card p{
+  font-size:0.78rem;
+  color:var(--color-text-muted);
+}
+.hero-card strong{
+  display:block;
+  color:var(--color-text);
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:0.85rem;
+  margin-bottom:0.15rem;
+}
+
+.hero-cta-group{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.hero-cta-group .btn{ white-space:nowrap; }
+@media (max-width:480px){
+  .hero-cta-group{ gap:0.55rem; }
+  .hero-cta-group .btn{ font-size:0.76rem; padding:0.85rem 0.95rem; letter-spacing:0; }
+}
+
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+  padding:1rem 1.9rem;
+  font-family:var(--font-body);
+  font-size:0.9rem;
+  font-weight:600;
+  letter-spacing:0.01em;
+  border-radius:var(--radius-pill);
+  overflow:hidden;
+  z-index:1;
+  cursor:pointer;
+  transition:transform 0.35s cubic-bezier(.34,1.56,.64,1), border-color 0.4s ease, box-shadow 0.35s ease;
+}
+.btn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  transform:translateY(101%);
+  transition:transform 0.45s cubic-bezier(.65,0,.35,1);
+}
+.btn:hover::before{ transform:translateY(0); }
+.btn:hover{ transform:scale(1.04) translateY(-3px); }
+.btn:active{ transform:scale(0.98) translateY(-1px); }
+
+.btn-primary{
+  background:var(--color-accent-strong);
+  color:#ffffff;
+  border:1px solid var(--color-accent-strong);
+}
+.btn-primary::before{ background:#ff4fb8; }
+.btn-primary:hover{ box-shadow:0 14px 28px -10px rgba(235,38,159,0.55); }
+
+.btn-secondary{
+  background:transparent;
+  color:var(--color-text);
+  border:1px solid var(--color-border);
+}
+.btn-secondary::before{ background:var(--color-surface-2); }
+.btn-secondary:hover{ border-color:var(--color-accent); }
+
+.btn-dark{
+  background:var(--color-bg);
+  color:var(--color-text);
+  border:1px solid var(--color-bg);
+}
+.btn-dark::before{ background:#151515; }
+.btn-dark:hover{ box-shadow:0 14px 28px -10px rgba(0,0,0,0.55); }
+
+.scroll-indicator{
+  position:absolute;
+  bottom:2.2rem;
+  right:clamp(1.25rem, 4vw, 3rem);
+  z-index:2;
+  width:48px; height:48px;
+  border-radius:50%;
+  border:1px solid var(--color-border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--color-accent);
+  animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(8px); }
+}
+
+/* ---------- section headers ---------- */
+.section-pad{ padding:6.5rem 0; }
+.eyebrow-mono{
+  font-family:var(--font-mono);
+  font-size:var(--fs-mono);
+  color:var(--color-accent);
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:1rem;
+}
+h2{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:var(--fs-h2);
+  line-height:1.15;
+  letter-spacing:-0.01em;
+}
+
+/* ---------- quienes somos ---------- */
+.about{ background:var(--color-bg); }
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:3rem;
+  align-items:center;
+}
+.about-visual{
+  position:relative;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  aspect-ratio:4/3;
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.about-visual img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 38%;
+}
+
+.about-text h2{ margin-bottom:1.25rem; }
+.about-text p{
+  font-size:1.1rem;
+  font-weight:300;
+  color:var(--color-text-muted);
+  margin-bottom:2rem;
+  max-width:520px;
+}
+.chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.65rem;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:0.45rem;
+  font-size:var(--fs-small);
+  color:var(--color-text);
+  background:var(--color-surface-2);
+  border:1px solid var(--color-border);
+  padding:0.6rem 1.1rem;
+  border-radius:var(--radius-pill);
+  transition:border-color 0.3s ease, transform 0.3s ease;
+}
+.chip:hover{ border-color:var(--color-accent); transform:translateY(-2px); }
+.chip .dot{ width:6px; height:6px; border-radius:50%; background:var(--color-accent); }
+
+/* ---------- beneficios ---------- */
+.benefits{ background:var(--color-surface); }
+.benefits-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:1.25rem;
+  margin-top:3rem;
+}
+.benefit-card{
+  position:relative;
+  background:var(--color-surface-2);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  padding:1.75rem 1.5rem 1.5rem;
+  min-height:220px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:border-color 0.35s ease, transform 0.4s cubic-bezier(.22,1,.36,1), box-shadow 0.4s ease;
+}
+.benefit-card:hover{
+  border-color:var(--color-accent);
+  transform:translateY(-8px);
+  box-shadow:0 20px 40px -20px rgba(0,0,0,0.6);
+}
+.benefit-top{
+  display:flex;
+  align-items:flex-start;
+}
+.benefit-icon{
+  width:40px; height:40px;
+  border-radius:50%;
+  background:rgba(21,85,116,0.12);
+  border:1px solid rgba(21,85,116,0.3);
+  color:var(--color-accent);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.benefit-icon svg{ width:19px; height:19px; }
+.benefit-card h3{
+  font-family:var(--font-display);
+  font-size:1.15rem;
+  font-weight:600;
+  margin:1.25rem 0 0.5rem;
+}
+.benefit-card p{
+  font-size:0.82rem;
+  color:var(--color-text-muted);
+}
+
+/* ---------- proceso ---------- */
+.process{ background:var(--color-bg); }
+.process-header{ text-align:center; margin-bottom:5rem; }
+.process-header h2{ margin-top:0.5rem; }
+
+.steps{
+  position:relative;
+  max-width:900px;
+  margin:0 auto;
+}
+.steps-line{
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:1px;
+  transform:translateX(-50%);
+  z-index:0;
+}
+.steps-line svg{ width:1px; height:100%; overflow:visible; }
+.steps-line path{
+  stroke:var(--color-accent);
+  stroke-width:1;
+  fill:none;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  vector-effect:non-scaling-stroke;
+  transition:stroke-dashoffset 1.4s ease;
+}
+.steps-line.is-visible path{ stroke-dashoffset:0; }
+
+.step{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 60px 1fr;
+  align-items:center;
+  margin-bottom:2rem;
+  z-index:1;
+}
+.step:last-child{ margin-bottom:0; }
+.step-num{
+  grid-column:2;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--color-bg);
+  border:1px solid var(--color-accent);
+  color:var(--color-accent);
+  font-family:var(--font-mono);
+  font-size:0.85rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  justify-self:center;
+}
+.step-card{
+  background:var(--color-surface-2);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-md);
+  padding:1.6rem 1.9rem;
+  transition:border-color 0.35s ease, transform 0.4s cubic-bezier(.22,1,.36,1);
+}
+.step-card:hover{
+  border-color:var(--color-accent);
+  transform:translateY(-6px);
+}
+.step-card h3{
+  font-family:var(--font-display);
+  font-size:1.15rem;
+  font-weight:600;
+  color:var(--color-accent);
+  margin-bottom:0.5rem;
+}
+.step-card p{
+  font-size:var(--fs-small);
+  color:var(--color-text-muted);
+}
+.step:nth-child(odd) .step-card{ grid-column:1; }
+.step:nth-child(even) .step-card{ grid-column:3; }
+
+/* ---------- reprocann ---------- */
+.reprocann{ background:var(--color-surface); }
+.reprocann-grid{
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:2rem;
+  align-items:center;
+}
+.reprocann-card{
+  background:var(--color-surface-2);
+  border:1px solid var(--color-border);
+  border-left:3px solid var(--color-accent);
+  border-radius:var(--radius-lg);
+  padding:clamp(2rem, 5vw, 3.5rem);
+}
+.reprocann-card p{
+  font-size:1.05rem;
+  color:var(--color-text-muted);
+  margin:1.25rem 0;
+  font-weight:300;
+}
+.reprocann-card .btn{ margin-top:1.5rem; }
+.reprocann-visual{
+  background:#ffffff;
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  padding:1.75rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.reprocann-visual img{
+  width:100%;
+  max-width:300px;
+  height:auto;
+  display:block;
+}
+
+/* ---------- respaldo institucional ---------- */
+.backing{ background:var(--color-bg); }
+.backing-header{ text-align:center; margin-bottom:3rem; }
+.backing-header h2{ margin-top:0.5rem; }
+.backing-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:1.5rem;
+}
+.backing-track{ display:contents; }
+.backing-card{
+  background:#f7f7f6;
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-md);
+  padding:2rem 1.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:140px;
+  transition:border-color 0.35s ease, transform 0.35s ease;
+}
+.backing-card:hover{ border-color:var(--color-accent); transform:translateY(-4px); }
+.backing-card img{
+  max-height:60px;
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+}
+
+/* ---------- catalogo teaser ---------- */
+.catalog-teaser{ background:var(--color-bg); }
+.catalog-card{
+  position:relative;
+  aspect-ratio:1823/863;
+  text-align:center;
+}
+/* la foto trae su propio marco redondeado y las hojas salen por fuera (PNG/WebP con transparencia) */
+.catalog-card .catalog-photo{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:fill; pointer-events:none; user-select:none;
+  filter:saturate(1.45) contrast(1.08) brightness(1.12) drop-shadow(0 38px 40px rgba(0,0,0,0.9));
+}
+.catalog-card .catalog-inner{
+  position:absolute;
+  left:4.1%; right:4.1%; top:10.9%; bottom:12.9%;
+  border-radius:clamp(18px, 3vw, 56px);
+  background:none;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:clamp(1rem, 4vw, 3rem);
+}
+.catalog-card .catalog-inner > *{ position:relative; }
+.catalog-card .btn{ gap:0.6rem; box-shadow:0 10px 30px rgba(0,0,0,0.45); }
+.catalog-card .btn-ico{ width:18px; height:18px; flex-shrink:0; }
+.catalog-card h2{ max-width:640px; margin:0 auto 1rem; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,0.55); }
+.catalog-card p{
+  max-width:520px;
+  margin:0 auto 2rem;
+  color:rgba(255,255,255,0.95);
+  font-size:1rem;
+  text-shadow:0 1px 12px rgba(0,0,0,0.6);
+}
+@media (max-width:720px){
+  /* celular: el recuadro es la zona marcada de la foto; el resto de las plantas sobresale */
+  .catalog-teaser{ overflow-x:clip; }
+  .catalog-card{ --cw:min(78vw, 330px); aspect-ratio:auto; width:var(--cw); height:calc(var(--cw)*1.15); margin:calc(var(--cw)*0.15) auto calc(var(--cw)*0.2); }
+  .catalog-card::before{
+    content:''; position:absolute; z-index:0; inset:0; border-radius:calc(var(--cw)*0.055); pointer-events:none;
+    background:radial-gradient(ellipse 80% 80% at 50% 25%, rgba(46,110,50,0.75), transparent 75%), linear-gradient(#0d2412, #030a05);
+    box-shadow:0 30px 54px rgba(0,0,0,0.75);
+  }
+  .catalog-card .btn-primary{
+    background:rgba(8,14,10,0.5); color:var(--color-accent-strong); border:0;
+    -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(8px); box-shadow:none;
+    text-shadow:0 1px 8px rgba(0,0,0,0.55); transition:background 0.2s, color 0.2s;
+  }
+  .catalog-card .btn-primary::before{ display:none; }   /* sin relleno rosa al pasar/tocar */
+  .catalog-card .btn-primary:hover, .catalog-card .btn-primary:active, .catalog-card .btn-primary:focus-visible{ color:#fff; box-shadow:none; }
+  .catalog-card .catalog-photo{
+    z-index:1; position:absolute; inset:auto; width:calc(var(--cw)*1.1911); height:calc(var(--cw)*1.1911*0.998*1.18); max-width:none; left:calc(var(--cw)*-0.0849); top:calc(var(--cw)*-0.1064); object-fit:fill; transform:none; -webkit-mask-image:none; mask-image:none;
+    filter:drop-shadow(0 24px 24px rgba(0,0,0,0.85));   /* misma foto que el aviso de REPROCANN: sin realce de color */
+  }
+  .catalog-card .catalog-inner{ z-index:3; inset:0; left:0; right:0; top:0; bottom:0; align-items:center; justify-content:flex-end; padding:0 0 16px; background:none; box-shadow:none; border-radius:0; }
+}
+
+/* ---------- cta final ---------- */
+.cta-final{
+  background:var(--color-accent-strong);
+  color:#ffffff;
+  text-align:center;
+  padding:6rem 0;
+}
+.cta-final h2{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:var(--fs-display);
+  color:#ffffff;
+  max-width:800px;
+  margin:0 auto 1.25rem;
+}
+.cta-final p{
+  font-size:1.05rem;
+  color:rgba(255,255,255,0.8);
+  margin-bottom:2.25rem;
+}
+.cta-final .btn-dark:hover{ box-shadow:0 14px 28px -10px rgba(0,0,0,0.4); }
+
+/* ---------- footer ---------- */
+footer{
+  background:var(--color-bg);
+  padding:4rem 0 2.5rem;
+  text-align:center;
+  border-top:1px solid var(--color-border);
+}
+.footer-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:0.5rem;
+}
+.footer-logo img{
+  height:110px;
+  width:auto;
+}
+.footer-social{
+  display:flex;
+  justify-content:center;
+  gap:0.75rem;
+  margin:1.5rem 0;
+}
+.footer-meta{
+  font-size:var(--fs-small);
+  color:var(--color-text-muted);
+  margin-bottom:0.3rem;
+}
+.footer-nav{
+  display:flex;
+  justify-content:center;
+  gap:1.75rem;
+  flex-wrap:wrap;
+  list-style:none;
+  margin:2rem 0;
+}
+.footer-nav a{
+  font-size:var(--fs-small);
+  color:var(--color-text-muted);
+  transition:color 0.3s ease;
+}
+.footer-nav a:hover{ color:var(--color-accent); }
+.footer-legal{
+  max-width:640px;
+  margin:1.5rem auto 0;
+  font-size:0.75rem;
+  color:var(--color-text-muted);
+  line-height:1.7;
+}
+.footer-link{
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  text-decoration-color:var(--color-border);
+  transition:color 0.3s ease, text-decoration-color 0.3s ease;
+}
+.footer-link:hover{ color:var(--color-accent-strong); text-decoration-color:var(--color-accent-strong); }
+.footer-credit{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.4rem;
+  margin-top:2rem;
+  padding-top:1.5rem;
+  border-top:1px solid var(--color-border);
+  font-size:var(--fs-small);
+  color:var(--color-text-muted);
+}
+.footer-credit .footer-link{ text-decoration:none; font-weight:500; }
+.footer-credit-icon{
+  display:inline-flex;
+  color:var(--color-text-muted);
+  transition:color 0.3s ease;
+}
+.footer-credit-icon svg{ width:14px; height:14px; }
+.footer-credit-icon:hover{ color:var(--color-accent-strong); }
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .benefits-grid{ grid-template-columns:repeat(2, 1fr); }
+}
+
+@media (max-width:1024px){
+  .backing-grid{ grid-template-columns:repeat(2, 1fr); }
+}
+
+@media (max-width:768px){
+  .backing-grid{
+    position:relative;
+    display:block;
+    height:200px;
+    perspective:900px;
+    overflow:hidden;
+  }
+  .backing-track{
+    display:block;
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    cursor:grab;
+    touch-action:pan-y;
+  }
+  .backing-track.grabbing{ cursor:grabbing; }
+  .backing-card{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:200px;
+    height:130px;
+    margin:-65px 0 0 -100px;
+    min-height:0;
+    will-change:transform;
+  }
+}
+
+@media (max-width:768px){
+  .nav-pill, .nav-cta{ display:none; }
+  .nav-toggle{ display:flex; }
+
+  .hero{ align-items:center; padding-top:8rem; text-align:left; }
+  .hero h1{ max-width:none; }
+  .hero-bottom{ flex-direction:column; align-items:stretch; }
+  .hero-card{ max-width:none; }
+  .scroll-indicator{ display:none; }
+
+  .eyebrow{
+    font-size:0.62rem;
+    letter-spacing:0.08em;
+    padding:0.4rem 0.75rem;
+    gap:0.35rem;
+  }
+
+  .about-grid{ grid-template-columns:1fr; gap:2.5rem; }
+  .about-visual{ order:-1; }
+
+  .reprocann-grid{ grid-template-columns:1fr; gap:2rem; }
+  .reprocann-visual{ order:-1; }
+  .reprocann-visual img{ max-width:240px; }
+
+  .steps-line{ left:22px; }
+  .step{ grid-template-columns:44px 1fr; }
+  .step-num{ grid-column:1; }
+  .step:nth-child(odd) .step-card,
+  .step:nth-child(even) .step-card{ grid-column:2; }
+
+  .benefits-grid{ grid-template-columns:1fr; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{ opacity:1; transform:none; }
+  .hero h1 .word{ opacity:1; transform:none; }
+}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1102576356159118');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1102576356159118&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#top" class="nav-logo">
+      <img src="/assets/favicon-512.png" alt="">
+      <span class="nav-logo-word">The <span>Wayland</span> Club</span>
+    </a>
+
+    <div class="nav-pill" id="navPill">
+      <span class="nav-pill-indicator" id="navPillIndicator"></span>
+      <a href="#top" class="active">Inicio</a>
+      <a href="#proceso">Cómo funciona</a>
+      <a href="#reprocann">C4NN4BIS</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+
+    <div class="nav-right">
+      <a href="https://www.instagram.com/the.waylandclub/" class="icon-btn" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a href="https://wa.me/541178392229?text=Hola%2C%20quiero%20tramitar%20mi%20REPROCANN%20para%20estar%20cubierto%20legalmente." class="nav-cta" target="_blank" rel="noopener">Asociarse</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#top">Inicio</a>
+  <a href="#proceso">Cómo funciona</a>
+  <a href="#reprocann">C4NN4BIS</a>
+  <a href="#catalogo">Catálogo</a>
+  <a href="#contacto">Contacto</a>
+  <div class="mobile-social">
+    <a href="https://wa.me/541178392229?text=Hola%2C%20quiero%20tramitar%20mi%20REPROCANN%20para%20estar%20cubierto%20legalmente." class="icon-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.45 9.96-9.95S17.54 2 12.04 2zm5.83 14.24c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.13-.98-.32-1.68-.62-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37h.56c.18 0 .42-.02.65.5.25.58.85 2.02.92 2.16.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.17.3.75 1.24 1.62 2 1.11.99 2.05 1.3 2.35 1.45.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.3.15.5.22.57.35.07.13.07.75-.18 1.45z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/the.waylandclub/" class="icon-btn" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+    </a>
+  </div>
+  <a href="https://wa.me/541178392229?text=Hola%2C%20quiero%20tramitar%20mi%20REPROCANN%20para%20estar%20cubierto%20legalmente." class="btn btn-primary nav-cta" target="_blank" rel="noopener">Asociarse</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <canvas id="particles"></canvas>
+  <div class="hero-buds"></div>
+  <div class="container hero-content">
+    <span class="eyebrow">PARA QUIENES BUSCAN COBERTURA LEGAL</span>
+    <h1 id="heroTitle"></h1>
+    <p class="hero-sub">
+      Viajá, moveté, plantá y consumí con la cobertura legal de tu REPROCANN, acompañado por nuestro equipo médico.
+    </p>
+
+    <div class="hero-bottom">
+      <div class="hero-cta-group reveal">
+        <a href="https://wa.me/541178392229?text=Hola%2C%20quiero%20tramitar%20mi%20REPROCANN%20para%20estar%20cubierto%20legalmente." class="btn btn-primary" target="_blank" rel="noopener">Tramitar mi REPROCANN</a>
+        <a href="#reprocann" class="btn btn-secondary">¿Qué es REPROCANN?</a>
+      </div>
+    </div>
+  </div>
+  <a href="#proceso" class="scroll-indicator" aria-label="Scroll hacia abajo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- ============ EL PROBLEMA (variante de audiencia) ============ -->
+<section class="benefits light-section section-pad problema">
+  <div class="container">
+    <div class="reveal">
+      <h2>Antes de moverte</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-top">
+          <span class="benefit-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 16h.01M12 8v5'/></svg></span>
+        </div>
+        <div>
+          <h3>Miedo a un control</h3>
+          <p>Te preocupa tener problemas legales al viajar o moverte.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-top">
+          <span class="benefit-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z'/><path d='M9 12l2 2 4-4'/></svg></span>
+        </div>
+        <div>
+          <h3>¿Qué cubre?</h3>
+          <p>Resuelto: la credencial autoriza a cultivar hasta 9 plantas florecidas y a transportar hasta 40g de flor seca o 6 goteros de 30ml.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-top">
+          <span class="benefit-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='18' height='14' rx='2'/><path d='M3 8h18'/></svg></span>
+        </div>
+        <div>
+          <h3>Desinformación</h3>
+          <p>Escuchaste información contradictoria sobre el trámite.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIENES SOMOS ============ -->
+<section class="about light-section section-pad">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <h2>Un club, no una tienda</h2>
+      <p>The Wayland Club no es una tienda. Es un dispensario habilitado de C4NN4BIS medicinal,
+      donde cada paciente es acompañado por profesionales dentro del único marco legal vigente en Argentina.</p>
+
+      <div class="chip-row">
+        <span class="chip"><span class="dot"></span>Dispensario habilitado por el Ministerio de Salud</span>
+        <span class="chip"><span class="dot"></span>Marco REPROCANN</span>
+        <span class="chip"><span class="dot"></span>Envíos dentro de Buenos Aires</span>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <img src="/assets/about-photo.jpg" alt="Planta de C4NN4BIS medicinal cultivada por The Wayland Club">
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFICIOS ============ -->
+<section class="benefits light-section section-pad">
+  <div class="container">
+    <div class="reveal">
+      <h2>Qué te cubre el REPROCANN</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-top">
+          <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M16.5 7.5c0-1.8-2-3-4.5-3s-4.5 1.2-4.5 3c0 1.8 2 2.6 4.5 3.2s4.5 1.6 4.5 3.3c0 1.8-2 3-4.5 3s-4.5-1.2-4.5-3"/><line x1="4" y1="20" x2="20" y2="4"/></svg></span>
+        </div>
+        <div>
+          <h3>Cobertura legal</h3>
+          <p>REPROCANN activo te respalda dentro del marco legal: hasta 9 plantas, 40g o 6 goteros de 30ml.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-top">
+          <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+        </div>
+        <div>
+          <h3>Acompañamiento médico</h3>
+          <p>Un equipo te guía en todo el trámite.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-top">
+          <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        </div>
+        <div>
+          <h3>Tranquilidad</h3>
+          <p>Viajás, te movés, plantás y consumís con respaldo legal.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-top">
+          <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        </div>
+        <div>
+          <h3>[FALTA]</h3>
+          <p>[FALTA: si el Club acompaña específicamente el registro de cultivo]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section class="process light-section section-pad" id="proceso">
+  <div class="container">
+    <div class="process-header reveal">
+      <h2>El proceso, paso a paso</h2>
+    </div>
+
+    <div class="steps">
+      <div class="steps-line" id="stepsLine">
+        <svg preserveAspectRatio="none" viewBox="0 0 1 1">
+          <path d="M0.5,0 L0.5,1" pathLength="1"></path>
+        </svg>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-card">
+          <h3>01 · Consultanos</h3>
+          <p>Escribinos. La primera pregunta es simple: ¿tenés REPROCANN?</p>
+        </div>
+        <div class="step-num">01</div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-card">
+          <h3>02 · Sin REPROCANN</h3>
+          <p>Te derivamos con nuestro equipo médico para evaluar tu patología o tratamiento, y gestionar tu REPROCANN siempre dentro del marco legal.</p>
+        </div>
+        <div class="step-num">02</div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-card">
+          <h3>03 · Con REPROCANN</h3>
+          <p>Sumás tres documentos: credencial REPROCANN + consentimiento médico + acuerdo con The Wayland Club.</p>
+        </div>
+        <div class="step-num">03</div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-card">
+          <h3>04 · Membresía sin costo</h3>
+          <p>Hay membresía para ser parte del Club, pero es sin costo: no pagás adhesión ni mensualidad, solo presentás la documentación que requiere REPROCANN.</p>
+        </div>
+        <div class="step-num">04</div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-card">
+          <h3>05 · Accedés al catálogo</h3>
+          <p>Hacé tu pedido. Coordinamos para el día siguiente, a domicilio o a retiro. Envío en 24 horas dentro de Buenos Aires.</p>
+        </div>
+        <div class="step-num">05</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPROCANN ============ -->
+<section class="reprocann light-section section-pad" id="reprocann">
+  <div class="container reprocann-grid">
+    <div class="reprocann-card reveal">
+      <h2>¿Qué es REPROCANN?</h2>
+      <p>REPROCANN es el Registro del Programa de C4NN4BIS del Ministerio de Salud
+      de la Nación Argentina. Es el registro que habilita legalmente a una persona
+      a acceder al C4NN4BIS medicinal en el país.</p>
+      <p>Sin REPROCANN no hay acceso legal. Con REPROCANN, The Wayland Club
+      está para acompañarte en cada paso que sigue.</p>
+      <a href="https://wa.me/541178392229?text=Hola%2C%20quiero%20tramitar%20mi%20REPROCANN%20para%20estar%20cubierto%20legalmente." class="btn btn-primary" target="_blank" rel="noopener">Escribinos para saber más</a>
+    </div>
+    <div class="reprocann-visual reveal">
+      <img src="/assets/reprocann-card.jpg" alt="Credencial REPROCANN de ejemplo, emitida por el Ministerio de Salud de Argentina">
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESPALDO INSTITUCIONAL ============ -->
+<section class="backing light-section section-pad">
+  <div class="container">
+    <div class="backing-header reveal">
+      <h2>Todo dentro del marco legal</h2>
+    </div>
+    <div class="backing-grid" id="backingGrid">
+      <div class="backing-track" id="backingTrack">
+        <div class="backing-card reveal">
+          <img src="/assets/badge-reprocann.jpg" alt="REPROCANN — Registro del Programa Cannabis">
+        </div>
+        <div class="backing-card reveal">
+          <img src="/assets/badge-organicos.jpg" alt="Orgánicos de Argentina S.A. — Cannabis y Cáñamo">
+        </div>
+        <div class="backing-card reveal">
+          <img src="/assets/badge-ministerio.jpg" alt="Ministerio de Salud — Presidencia de la Nación">
+        </div>
+        <div class="backing-card reveal">
+          <img src="/assets/badge-inase.jpg" alt="INASE — Instituto Nacional de Semillas">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOGO (teaser informativo) ============ -->
+<section class="catalog-teaser light-section section-pad" id="catalogo">
+  <div class="container">
+    <div class="catalog-card reveal">
+      <picture><source media="(max-width:720px)" srcset="/assets/catalogo-plantas.webp"><img class="catalog-photo" src="/assets/catalogo-marco.webp" alt="" width="1823" height="863" loading="lazy"></picture>
+      <div class="catalog-inner">
+        <a href="/catalogo/" class="btn btn-primary"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.2"/></svg>Nuestro catálogo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ (variante de audiencia) ============ -->
+<section class="benefits light-section section-pad faq">
+  <div class="container">
+    <div class="reveal">
+      <h2>Antes de que lo preguntes</h2>
+    </div>
+    <div class="benefits-grid" style="grid-template-columns:repeat(2,1fr);">
+      <div class="benefit-card reveal" style="min-height:auto;">
+        <div>
+          <h3>¿El REPROCANN cubre plantar?</h3>
+          <p>Sí: hasta 9 plantas florecidas.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal" style="min-height:auto;">
+        <div>
+          <h3>¿Puedo viajar con mi REPROCANN?</h3>
+          <p>Sí: podés transportar hasta 40 gramos de flores secas o 6 goteros de 30 ml dentro de Argentina.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal" style="min-height:auto;">
+        <div>
+          <h3>¿Es legal en toda Argentina?</h3>
+          <p>El REPROCANN es un marco nacional. [FALTA: confirmar si hay alguna diferencia por provincia]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta-final" id="contacto">
+  <div class="container reveal">
+    <h2>Tramitá tu REPROCANN y movete dentro de la ley</h2>
+    <p>Sin costo de asociación.</p>
+    <a href="https://wa.me/541178392229?text=Hola%2C%20quiero%20tramitar%20mi%20REPROCANN%20para%20estar%20cubierto%20legalmente." class="btn btn-dark" target="_blank" rel="noopener">Tramitar mi REPROCANN</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-logo"><img src="/assets/wayland-logo.png" alt="The Wayland Club"></div>
+    <p class="footer-meta">Dispensario habilitado por el <a href="https://www.argentina.gob.ar/salud" target="_blank" rel="noopener" class="footer-link">Ministerio de Salud</a> de Argentina</p>
+    <p class="footer-meta">Marco legal <a href="https://www.argentina.gob.ar/salud/cannabis-medicinal/reprocann" target="_blank" rel="noopener" class="footer-link">REPROCANN</a></p>
+
+    <div class="footer-social">
+      <a href="https://wa.me/541178392229?text=Hola%2C%20quiero%20tramitar%20mi%20REPROCANN%20para%20estar%20cubierto%20legalmente." class="icon-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.45 9.96-9.95S17.54 2 12.04 2zm5.83 14.24c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.13-.98-.32-1.68-.62-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37h.56c.18 0 .42-.02.65.5.25.58.85 2.02.92 2.16.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.17.3.75 1.24 1.62 2 1.11.99 2.05 1.3 2.35 1.45.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.3.15.5.22.57.35.07.13.07.75-.18 1.45z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/the.waylandclub/" class="icon-btn" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+    </div>
+
+    <ul class="footer-nav">
+      <li><a href="#top">Inicio</a></li>
+      <li><a href="#proceso">Cómo funciona</a></li>
+      <li><a href="#reprocann">C4NN4BIS</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <p class="footer-legal">
+      El acceso al catálogo está disponible exclusivamente para pacientes con
+      REPROCANN vigente. El uso de C4NN4BIS medicinal debe realizarse dentro
+      del marco legal correspondiente.
+    </p>
+
+    <p class="footer-credit">
+      Hecho por
+      <a href="https://reentrystyle.com.ar" target="_blank" rel="noopener" class="footer-link">Reentry Style</a>
+      <a href="https://www.instagram.com/reentrystyle/" target="_blank" rel="noopener" aria-label="Instagram de Reentry Style" class="footer-credit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      · <span id="footerYear"></span>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var footerYear = document.getElementById('footerYear');
+  if(footerYear){ footerYear.textContent = String(new Date().getFullYear()); }
+
+  /* ---------- spring physics (Framer-Motion-style easing, no framework) ----------
+     Semi-implicit Euler integration of a damped spring. Same mental model as
+     Framer Motion's `type: spring` — stiffness/damping/mass instead of duration. */
+  function createSpring(opts){
+    opts = opts || {};
+    var stiffness = opts.stiffness || 220;
+    var damping = opts.damping || 24;
+    var mass = opts.mass || 1;
+    var precision = opts.precision || 0.01;
+    var onUpdate = opts.onUpdate || function(){};
+    var onComplete = opts.onComplete || function(){};
+    var value = opts.from || 0;
+    var target = value;
+    var velocity = 0;
+    var raf = null;
+
+    function step(){
+      var force = -stiffness * (value - target);
+      var dampingForce = -damping * velocity;
+      var accel = (force + dampingForce) / mass;
+      velocity += accel * (1 / 60);
+      value += velocity * (1 / 60);
+      onUpdate(value);
+      if(Math.abs(target - value) < precision && Math.abs(velocity) < precision){
+        value = target;
+        onUpdate(value);
+        raf = null;
+        onComplete();
+        return;
+      }
+      raf = requestAnimationFrame(step);
+    }
+
+    return {
+      set: function(t){
+        target = t;
+        if(!raf){ raf = requestAnimationFrame(step); }
+      },
+      jump: function(v){
+        value = v; target = v; velocity = 0;
+        if(raf){ cancelAnimationFrame(raf); raf = null; }
+        onUpdate(value);
+      },
+      get: function(){ return value; }
+    };
+  }
+
+  /* ---------- scroll progress bar ---------- */
+  var progressBar = document.getElementById('scroll-progress');
+  function updateProgress(){
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+
+  /* ---------- nav background on scroll ---------- */
+  var nav = document.getElementById('nav');
+  function updateNav(){
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+    else{ nav.classList.remove('scrolled'); }
+  }
+
+  /* ---------- hero parallax on scroll ---------- */
+  var heroSection = document.querySelector('.hero');
+  var particlesCanvas = document.getElementById('particles');
+  var heroContent = document.querySelector('.hero-content');
+  var heroCogollo = document.getElementById('heroCogollo');
+  function updateParallax(){
+    if(reduceMotion) return;
+    var y = window.scrollY;
+    if(y < window.innerHeight){
+      particlesCanvas.style.transform = 'translateY(' + (y * 0.15) + 'px)';
+      if(heroCogollo){
+        var isMobile = window.innerWidth <= 1024;
+        var rotate = Math.min(y * 0.06, 22);
+        heroCogollo.style.setProperty('--cg-rotate', rotate + 'deg');
+        if(isMobile){
+          /* background detail: falls away and fades as you swipe down */
+          heroCogollo.style.setProperty('--cg-lift', (y * 0.5) + 'px');
+          heroCogollo.style.opacity = String(Math.max(0.24 * (1 - y / 260), 0));
+        } else {
+          /* floats gently upward, opposite the page scroll */
+          heroCogollo.style.setProperty('--cg-lift', (-(y * 0.22)) + 'px');
+        }
+      }
+    }
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if(!ticking){
+      window.requestAnimationFrame(function(){
+        updateProgress();
+        updateNav();
+        updateParallax();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateProgress();
+  updateNav();
+
+  /* ---------- mobile menu ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){
+    navToggle.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      navToggle.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  /* ---------- active nav pill on scroll, with a spring-driven sliding indicator ---------- */
+  var navPill = document.getElementById('navPill');
+  var navPillIndicator = document.getElementById('navPillIndicator');
+  var navLinks = document.querySelectorAll('.nav-pill a');
+  var sections = ['top','proceso','reprocann','catalogo','contacto']
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+
+  var indicatorX = createSpring({
+    stiffness: 340, damping: 30,
+    onUpdate: function(v){ navPillIndicator.style.transform = 'translateX(' + v + 'px)'; }
+  });
+  var indicatorW = createSpring({
+    stiffness: 340, damping: 30,
+    onUpdate: function(v){ navPillIndicator.style.width = v + 'px'; }
+  });
+
+  function moveIndicatorTo(link, instant){
+    if(!link) return;
+    var pillRect = navPill.getBoundingClientRect();
+    var linkRect = link.getBoundingClientRect();
+    var x = linkRect.left - pillRect.left;
+    var w = linkRect.width;
+    navPillIndicator.style.opacity = '1';
+    if(instant || reduceMotion){
+      indicatorX.jump(x);
+      indicatorW.jump(w);
+    } else {
+      indicatorX.set(x);
+      indicatorW.set(w);
+    }
+  }
+
+  var activeLink = null;
+  function updateActiveNav(){
+    var pos = window.scrollY + window.innerHeight * 0.3;
+    var current = sections[0];
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) current = sec;
+    });
+    navLinks.forEach(function(link){
+      var isActive = link.getAttribute('href') === '#' + current.id;
+      link.classList.toggle('active', isActive);
+      if(isActive) activeLink = link;
+    });
+    moveIndicatorTo(activeLink);
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+  moveIndicatorTo(activeLink, true);
+
+  if(window.matchMedia('(hover: hover)').matches){
+    navLinks.forEach(function(link){
+      link.addEventListener('mouseenter', function(){ moveIndicatorTo(link); });
+    });
+    navPill.addEventListener('mouseleave', function(){ moveIndicatorTo(activeLink); });
+  }
+  window.addEventListener('resize', function(){ moveIndicatorTo(activeLink, true); });
+
+  /* ---------- backing logos: 3D coverflow on mobile (vanilla port of the
+     React coverflow-carousel math: translateX/translateZ/rotateY by distance
+     from the centred card, folded into the shorter way round a 4-item ring) */
+  (function(){
+    var grid = document.getElementById('backingGrid');
+    var track = document.getElementById('backingTrack');
+    if(!grid || !track) return;
+
+    var cards = Array.prototype.slice.call(track.children);
+    var count = cards.length;
+    if(!count) return;
+
+    var CARD_W = 200;
+    var GAP = 0.35;
+    var ROTATE = 40;
+    var DEPTH = 70;
+    var FALLOFF = 0.6;
+    var FADE = 0.25;
+    var pitch = CARD_W * (1 + GAP);
+
+    function isMobile(){ return window.matchMedia('(max-width: 768px)').matches; }
+
+    function paint(pos){
+      cards.forEach(function(card, index){
+        var offset = index - pos;
+        offset = ((offset % count) + count) % count;
+        if(offset > count / 2) offset -= count;
+
+        var distance = Math.abs(offset);
+        var ramp = Math.pow(distance, FALLOFF);
+        var tilt = Math.min(ROTATE * ramp, 80) * Math.sign(offset);
+        var edge = Math.min(1, Math.max(0, count / 2 - distance));
+
+        card.style.transform =
+          'translateX(' + (offset * pitch) + 'px) ' +
+          'translateZ(' + (-DEPTH * ramp) + 'px) rotateY(' + (-tilt) + 'deg)';
+        card.style.opacity = String(Math.max(0, 1 - FADE * distance) * edge);
+        card.style.zIndex = String(100 - Math.round(distance));
+      });
+    }
+
+    function resetInline(){
+      cards.forEach(function(card){
+        card.style.transform = '';
+        card.style.opacity = '';
+        card.style.zIndex = '';
+      });
+    }
+
+    var posSpring = createSpring({ stiffness: 210, damping: 26, onUpdate: paint });
+
+    var currentIndex = 0;
+    var timer = null;
+
+    function goTo(index, instant){
+      currentIndex = ((index % count) + count) % count;
+      if(instant || reduceMotion){ posSpring.jump(index); } else { posSpring.set(index); }
+    }
+
+    function startAutoplay(){
+      if(timer || !isMobile() || reduceMotion) return;
+      timer = setInterval(function(){ goTo(currentIndex + 1); }, 2800);
+    }
+    function stopAutoplay(){
+      if(timer){ clearInterval(timer); timer = null; }
+    }
+
+    var drag = null;
+    track.addEventListener('pointerdown', function(e){
+      if(!isMobile()) return;
+      stopAutoplay();
+      track.classList.add('grabbing');
+      track.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, x: e.clientX, startPos: posSpring.get() };
+    });
+    track.addEventListener('pointermove', function(e){
+      if(!drag || drag.id !== e.pointerId) return;
+      var pos = drag.startPos - (e.clientX - drag.x) / pitch;
+      posSpring.jump(pos);
+    });
+    function endDrag(e){
+      if(!drag || drag.id !== e.pointerId) return;
+      drag = null;
+      track.classList.remove('grabbing');
+      goTo(Math.round(posSpring.get()));
+      setTimeout(startAutoplay, 3200);
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+
+    if(isMobile()){
+      goTo(0, true);
+      startAutoplay();
+    }
+    window.addEventListener('resize', function(){
+      if(isMobile()){
+        if(!timer) startAutoplay();
+      } else {
+        stopAutoplay();
+        resetInline();
+      }
+    });
+  })();
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var stepsLine = document.getElementById('stepsLine');
+
+  if('IntersectionObserver' in window && !reduceMotion){
+    var revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(function(el){ revealObserver.observe(el); });
+
+    var lineObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          stepsLine.classList.add('is-visible');
+          lineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    if(stepsLine) lineObserver.observe(stepsLine);
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+    if(stepsLine) stepsLine.classList.add('is-visible');
+  }
+
+  /* ---------- hero headline word-by-word entrance ---------- */
+  var heroTitle = document.getElementById('heroTitle');
+  var lines = [{"text": "Tramitá tu"}, {"text": "REPROCANN", "accent": true}, {"text": "y movete"}, {"text": "dentro de la ley."}];
+  var delay = 0;
+  lines.forEach(function(line){
+    var lineEl = document.createElement('div');
+    var words = line.text.split(' ');
+    words.forEach(function(word, i){
+      var span = document.createElement('span');
+      span.className = 'word' + (line.accent ? ' accent-word' : '');
+      span.textContent = word;
+      if(!reduceMotion){
+        span.style.animationDelay = delay + 's';
+      } else {
+        span.style.opacity = '1';
+      }
+      lineEl.appendChild(span);
+      if(i < words.length - 1){ lineEl.appendChild(document.createTextNode(' ')); }
+      delay += 0.08;
+    });
+    heroTitle.appendChild(lineEl);
+  });
+
+  /* ---------- magnetic button hover, spring-driven ---------- */
+  if(!reduceMotion && window.matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.btn, .icon-btn, .nav-cta').forEach(function(btn){
+      var isIcon = btn.classList.contains('icon-btn');
+      var restExtra = isIcon ? 'scale(1)' : 'scale(1)';
+      var hoverExtra = isIcon ? 'scale(1.1) rotate(-8deg)' : 'scale(1.04) translateY(-3px)';
+      var scaleT = 0;
+
+      function render(){
+        var extra = scaleT > 0.5 ? hoverExtra : restExtra;
+        btn.style.transform = 'translate(' + sx.get() + 'px,' + sy.get() + 'px) ' + extra;
+      }
+      var sx = createSpring({ stiffness: 260, damping: 20, onUpdate: render });
+      var sy = createSpring({ stiffness: 260, damping: 20, onUpdate: render });
+
+      btn.addEventListener('mousemove', function(e){
+        var r = btn.getBoundingClientRect();
+        scaleT = 1;
+        sx.set((e.clientX - r.left - r.width / 2) * 0.3);
+        sy.set((e.clientY - r.top - r.height / 2) * 0.3);
+        render();
+      });
+      btn.addEventListener('mouseleave', function(){
+        scaleT = 0;
+        sx.set(0);
+        sy.set(0);
+        render();
+      });
+    });
+  }
+
+  /* ---------- canvas particles ---------- */
+  var canvas = document.getElementById('particles');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var PARTICLE_COUNT = 60;
+  var w, h;
+
+  function resizeCanvas(){
+    w = canvas.width = heroSection.offsetWidth;
+    h = canvas.height = heroSection.offsetHeight;
+  }
+
+  function makeParticle(){
+    return {
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: -Math.random() * 0.12 - 0.03,
+      alpha: Math.random() * 0.5 + 0.3
+    };
+  }
+
+  function initParticles(){
+    particles = [];
+    for(var i = 0; i < PARTICLE_COUNT; i++){
+      particles.push(makeParticle());
+    }
+  }
+
+  function drawParticles(){
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(function(p){
+      p.x += p.vx;
+      p.y += p.vy;
+      if(p.y < -10){ p.y = h + 10; p.x = Math.random() * w; }
+      if(p.x < -10) p.x = w + 10;
+      if(p.x > w + 10) p.x = -10;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(187,181,78,' + (p.alpha * 0.18) + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(drawParticles);
+  }
+
+  resizeCanvas();
+  initParticles();
+  window.addEventListener('resize', function(){
+    resizeCanvas();
+  });
+
+  if(!reduceMotion){
+    requestAnimationFrame(drawParticles);
+  } else {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(function(p){
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(187,181,78,' + (p.alpha * 0.18) + ')';
+      ctx.fill();
+    });
+  }
+
+  /* ---------- cogollos del inicio ----------
+     Flotan "sin rumbo" en órbitas lentas. Cada uno es sólido: NUNCA se superponen entre sí; al acercarse chocan y se repelen.
+     Pueden pasar por arriba de C4NN4BIS, del cartelito y del párrafo, pero no por las otras líneas del título ni por los botones. */
+  (function(){
+    var wraps = [].slice.call(document.querySelectorAll('.hero-bud-wrap'));
+    var hero = document.querySelector('.hero');
+    if(!wraps.length || !hero) return;
+    var mobile = window.matchMedia('(max-width:1024px)').matches;
+    var K = mobile ? 0.5 : 1, T = mobile ? 1.3 : 1;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ORB = [
+      { ax:34, ay:22, px:58, py:71, f:0.0, ar:3 },
+      { ax:46, ay:26, px:67, py:83, f:2.1, ar:3 },
+      { ax:40, ay:20, px:62, py:77, f:4.2, ar:4 }
+    ];
+    var S = wraps.map(function(el, i){
+      var o = ORB[i % ORB.length];
+      return { el:el, o:o, x:0, y:0, vx:0, vy:0, r:0, vr:0, drag:false, free:false, lx:0, ly:0, t:0, ox:0, oy:0, or:0 };
+    });
+    var visible = true, start = performance.now(), walls = [];
+    function paint(s){
+      s.el.style.setProperty('--ix', (s.x + s.ox).toFixed(1) + 'px');
+      s.el.style.setProperty('--iy', (s.y + s.oy).toFixed(1) + 'px');
+      s.el.style.setProperty('--ir', (s.r + s.or).toFixed(1) + 'deg');
+    }
+    function geo(s){ var r = s.el.getBoundingClientRect(); return { cx:r.left + r.width / 2, cy:r.top + r.height / 2, rad:(r.width + r.height) / 4 * 0.93 }; }
+    /* zonas prohibidas: líneas del título después de la primera, el párrafo y los botones */
+    function pad(r, m){ return { l:r.left - m, t:r.top - m, r:r.right + m, b:r.bottom + m }; }
+    function calcWalls(){
+      var w = [], words = [].slice.call(document.querySelectorAll('.hero h1 .word'));
+      if(words.length){
+        var top0 = words[0].getBoundingClientRect().top;
+        words.forEach(function(el){ var r = el.getBoundingClientRect(); if(r.top > top0 + r.height * 0.5 && r.width > 0){ w.push(pad(r, 4)); } });
+      }
+      if(mobile){ var sub = document.querySelector('.hero-sub'); if(sub){ w.push(pad(sub.getBoundingClientRect(), 4)); } }   /* en celular el párrafo también se respeta (se lee mejor) */
+      [].forEach.call(document.querySelectorAll('.hero-cta-group .btn'), function(b){ w.push(pad(b.getBoundingClientRect(), 8)); });
+      walls = mobile ? [] : w;     /* celular: los cogollos son fondo, circulan por detrás del texto */
+    }
+    calcWalls(); setInterval(calcWalls, 500); window.addEventListener('resize', calcWalls);
+    function repel(s, nx, ny, e){ var vn = s.vx * nx + s.vy * ny; if(vn < 0){ s.vx -= (1 + e) * vn * nx; s.vy -= (1 + e) * vn * ny; } s.free = true; }
+    var raf = 0;
+    function frame(now){
+      raf = requestAnimationFrame(frame);
+      if(!visible) return;
+      var sec = (now - start) / 1000, G = S.map(geo), hr = hero.getBoundingClientRect();
+      S.forEach(function(s, i){
+        var o = s.o;
+        if(!reduce){
+          s.ox = o.ax * K * Math.sin(2 * Math.PI * sec / (o.px * T) + o.f);
+          s.oy = o.ay * K * Math.cos(2 * Math.PI * sec / (o.py * T) + o.f * 0.7);
+          s.or = o.ar * K * Math.sin(2 * Math.PI * sec / (o.py * T * 1.3) + o.f);
+        }
+        if(!s.drag){
+          var g = G[i], mx = hr.width * (mobile ? -0.04 : 0.04), my = hr.height * 0.04;
+          if(s.free){
+            if(g.cx < hr.left + mx){ s.vx += (hr.left + mx - g.cx) * 0.0006; }
+            if(g.cx > hr.right - mx){ s.vx -= (g.cx - (hr.right - mx)) * 0.0006; }
+            if(g.cy < hr.top + my){ s.vy += (hr.top + my - g.cy) * 0.0006; }
+            if(g.cy > hr.bottom - my){ s.vy -= (g.cy - (hr.bottom - my)) * 0.0006; }
+            var sp = Math.hypot(s.vx, s.vy), floor = mobile ? 0.12 : 0.2;
+            if(sp > 2.2){ s.vx *= 2.2 / sp; s.vy *= 2.2 / sp; sp = 2.2; }
+            if(sp > 0.5){ s.vx *= 0.975; s.vy *= 0.975; }
+            else if(sp < floor){ if(sp < 0.0005){ var h = Math.random() * 6.283; s.vx = Math.cos(h) * floor; s.vy = Math.sin(h) * floor; } else { s.vx *= floor / sp; s.vy *= floor / sp; } }
+            s.vx -= s.x * 0.0004; s.vy -= s.y * 0.0004;      /* muy leve atracción a su zona: siguen bien repartidos */
+            s.x += s.vx; s.y += s.vy;
+          }
+          s.vr += -s.r * 0.01; s.vr *= 0.94; s.r += s.vr;
+        }
+      });
+      /* choques entre cogollos: son sólidos, nunca se superponen; se repelen */
+      for(var a = 0; a < S.length; a++){
+        for(var b = a + 1; b < S.length; b++){
+          if(!G[a].rad || !G[b].rad) continue;
+          var A = G[a], B = G[b], dx = B.cx - A.cx, dy = B.cy - A.cy, d = Math.hypot(dx, dy) || 0.01, sum = A.rad + B.rad;
+          if(d < sum){
+            var nx = dx / d, ny = dy / d, ov = sum - d;
+            if(S[a].drag && !S[b].drag){ S[b].x += nx * ov; S[b].y += ny * ov; repel(S[b], nx, ny, 0.4); S[b].vx += nx * 0.4; S[b].vy += ny * 0.4; }
+            else if(S[b].drag && !S[a].drag){ S[a].x -= nx * ov; S[a].y -= ny * ov; repel(S[a], -nx, -ny, 0.4); S[a].vx -= nx * 0.4; S[a].vy -= ny * 0.4; }
+            else if(!S[a].drag && !S[b].drag){
+              S[a].x -= nx * ov / 2; S[a].y -= ny * ov / 2; S[b].x += nx * ov / 2; S[b].y += ny * ov / 2;
+              var rv = (S[b].vx - S[a].vx) * nx + (S[b].vy - S[a].vy) * ny;
+              var jn = rv < 0 ? -(1.35) * rv / 2 : 0.15;                  /* si venían quietos (solo órbita) igual se separan */
+              S[a].vx -= nx * jn; S[a].vy -= ny * jn; S[b].vx += nx * jn; S[b].vy += ny * jn; S[a].free = S[b].free = true;
+              S[a].vr -= 0.4; S[b].vr += 0.4;
+            }
+          }
+        }
+      }
+      /* paredes: título (salvo C4NN4BIS), párrafo y botones */
+      S.forEach(function(s, i){
+        var g = G[i]; if(!g.rad) return;
+        walls.forEach(function(w){
+          var px = Math.max(w.l, Math.min(g.cx, w.r)), py = Math.max(w.t, Math.min(g.cy, w.b)), dx = g.cx - px, dy = g.cy - py, d = Math.hypot(dx, dy);
+          if(d < g.rad){
+            var nx, ny, ov;
+            if(d > 0.01){ nx = dx / d; ny = dy / d; ov = g.rad - d; }
+            else { var l = g.cx - w.l, r = w.r - g.cx, tt = g.cy - w.t, bb = w.b - g.cy, m = Math.min(l, r, tt, bb);
+              if(m === l){ nx = -1; ny = 0; } else if(m === r){ nx = 1; ny = 0; } else if(m === tt){ nx = 0; ny = -1; } else { nx = 0; ny = 1; } ov = g.rad + m; }
+            s.x += nx * ov; s.y += ny * ov; repel(s, nx, ny, 0.4);
+            g.cx += nx * ov; g.cy += ny * ov;
+          }
+        });
+        paint(s);
+      });
+    }
+    raf = requestAnimationFrame(frame);
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(hero); }
+    S.forEach(function(s){
+      var el = s.el, moved = 0, sx0 = 0, sy0 = 0;
+      el.addEventListener('pointerdown', function(e){
+        s.drag = true; moved = 0; sx0 = e.clientX; sy0 = e.clientY; s.lx = e.clientX; s.ly = e.clientY; s.t = performance.now(); s.vx = s.vy = s.vr = 0;
+        el.classList.add('grabbing'); try{ el.setPointerCapture(e.pointerId); }catch(err){}
+      });
+      el.addEventListener('pointermove', function(e){
+        if(!s.drag) return;
+        var dx = e.clientX - s.lx, dy = e.clientY - s.ly, now = performance.now(), dt = Math.max(1, now - s.t);
+        s.x += dx; s.y += dy; s.r = Math.max(-25, Math.min(25, s.r + dx * 0.12));
+        s.vx = dx / dt * 14; s.vy = dy / dt * 14; s.lx = e.clientX; s.ly = e.clientY; s.t = now;
+        moved = Math.max(moved, Math.hypot(e.clientX - sx0, e.clientY - sy0));
+      });
+      function release(){
+        if(!s.drag) return; s.drag = false; el.classList.remove('grabbing'); s.free = true;
+        if(moved < 6){ var h = Math.random() * 6.283; s.vx = Math.cos(h) * 0.35; s.vy = Math.sin(h) * 0.35; s.vr = (Math.random() - 0.5) * 0.4; }   /* un toque: apenas se mueve */
+        else { s.vx = Math.max(-1.6, Math.min(1.6, s.vx * 0.12)); s.vy = Math.max(-1.6, Math.min(1.6, s.vy * 0.12)); }
+      }
+      el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release);
+    });
+    /* el mouse los empuja apenas al pasar cerca */
+    document.addEventListener('pointermove', function(e){
+      if(e.pointerType !== 'mouse' || !visible) return;
+      S.forEach(function(s){
+        if(s.drag) return;
+        var g = geo(s), dx = g.cx - e.clientX, dy = g.cy - e.clientY, d = Math.hypot(dx, dy), reach = g.rad + 30;
+        if(d < reach && d > 1){ var f = (1 - d / reach) * 0.16; s.vx += dx / d * f; s.vy += dy / d * f; s.free = true; }
+      });
+    });
+  })();
+
+  /* ---------- burbujas oscuras en las secciones blancas ---------- */
+  (function(){
+    var hosts = document.querySelectorAll('.about, .process, .backing, .catalog-teaser');
+    var items = [];
+    hosts.forEach(function(sec){
+      sec.classList.add('bubbles-host');
+      var c = document.createElement('canvas');
+      c.className = 'bubbles-canvas'; c.setAttribute('aria-hidden', 'true');
+      sec.insertBefore(c, sec.firstChild);
+      var it = { sec:sec, c:c, x:c.getContext('2d'), w:0, h:0, ps:[], vis:true };
+      items.push(it);
+    });
+    function make(it){
+      return { x:Math.random() * it.w, y:Math.random() * it.h, r:Math.random() * 3 + 1,
+        vx:(Math.random() - 0.5) * 0.18, vy:-Math.random() * 0.16 - 0.04, a:Math.random() * 0.25 + 0.2 };
+    }
+    function size(it){
+      it.w = it.c.width = it.sec.offsetWidth; it.h = it.c.height = it.sec.offsetHeight;
+      var n = Math.max(14, Math.min(55, Math.round(it.w * it.h / 20000)));
+      it.ps = []; for(var i = 0; i < n; i++){ it.ps.push(make(it)); }
+    }
+    function draw(it, move){
+      it.x.clearRect(0, 0, it.w, it.h);
+      it.ps.forEach(function(p){
+        if(move){
+          p.x += p.vx; p.y += p.vy;
+          if(p.y < -10){ p.y = it.h + 10; p.x = Math.random() * it.w; }
+          if(p.x < -10) p.x = it.w + 10;
+          if(p.x > it.w + 10) p.x = -10;
+        }
+        it.x.beginPath(); it.x.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        it.x.fillStyle = 'rgba(187,181,78,' + (p.a * 0.45) + ')';
+        it.x.fill();
+      });
+    }
+    items.forEach(size);
+    window.addEventListener('resize', function(){ items.forEach(size); });
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ items.forEach(function(it){ if(it.sec === e.target){ it.vis = e.isIntersecting; } }); });
+      });
+      items.forEach(function(it){ io.observe(it.sec); });
+    }
+    if(reduceMotion){ items.forEach(function(it){ draw(it, false); }); return; }
+    (function loop(){
+      items.forEach(function(it){ if(it.vis){ draw(it, true); } });
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+})();
+</script>
+<script>
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+  a.addEventListener('click', function(){ if (window.fbq) fbq('track','Contact'); });
+});
+</script>
+</body>
+</html>
