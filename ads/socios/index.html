@@ -1144,23 +1144,6 @@ footer{
 #heroTitle .word{ overflow-wrap:anywhere; }
 @media (max-width:480px){ #heroTitle{ font-size:clamp(2.1rem,9vw,3rem); } }
 </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1102576356159118');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1102576356159118&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -2166,9 +2149,45 @@ src="https://www.facebook.com/tr?id=1102576356159118&ev=PageView&noscript=1"
 })();
 </script>
 <script>
-document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
-  a.addEventListener('click', function(){ if (window.fbq) fbq('track','Contact'); });
-});
+(function(){
+  function getCookie(name){
+    var m = document.cookie.match('(?:^|; )' + name + '=([^;]*)');
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function uuid(){
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){
+      var r = Math.random()*16|0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+  var params = new URLSearchParams(window.location.search);
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var eventId = uuid();
+      var cta = (a.textContent || '').trim() || 'WhatsApp';
+      if (window.fbq) fbq('track', 'Lead', { content_name: cta }, { eventID: eventId });
+      var payload = {
+        audience: 'socios',
+        cta: cta,
+        event_id: eventId,
+        fbp: getCookie('_fbp'),
+        fbc: getCookie('_fbc'),
+        page_url: window.location.href,
+        utm_source: params.get('utm_source'),
+        utm_medium: params.get('utm_medium'),
+        utm_campaign: params.get('utm_campaign'),
+      };
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/lead', new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+        } else {
+          fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true });
+        }
+      } catch (err) {}
+    });
+  });
+})();
 </script>
 </body>
 </html>
